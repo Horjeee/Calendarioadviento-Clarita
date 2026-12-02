@@ -42,6 +42,10 @@ main{max-width:430px;margin:0 auto;padding:12px 16px 40px}
 .card button{background:#6b0f22}
 .card.carta p{font-family:"Playfair Display",Georgia,serif;text-align:left;font-size:17px;line-height:1.65}
 .card img{max-width:100%;max-height:55vh;border-radius:14px;margin:0 auto 14px;display:block}
+.vinilo{width:150px;height:150px;border-radius:50%;margin:4px auto 18px;background:repeating-radial-gradient(circle at center,#1b0207 0 3px,#2e0610 3px 6px);box-shadow:0 8px 24px rgba(74,13,26,.45);animation:gira 6s linear infinite;display:flex;align-items:center;justify-content:center}
+.vinilo span{width:56px;height:56px;border-radius:50%;background:#dc2440;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #e8c46a}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.vinilo{animation:none}}
 </style>
 </head>
 <body>
@@ -65,7 +69,7 @@ const DIAS = [
  {k:"carta",t:"El destino estaba escrito",m:"Bueno Clarita, simplemente venía a recordarte que estoy muy orgulloso de ti. Espero que no cambies nunca y que tú y yo continuemos el camino que Santiago nos dejó. Está claro que el destino (así lo llamo yo, tontita) estaba escrito.\n\nEres lo mejor que me ha pasado y he decidido hacerte un calendario de adviento a mi forma, porque me parece un gesto bonito sabiendo que te encantan. Cuando estés leyendo esto deberá de ser 1 de diciembre, así que desde hoy hasta el día 24 podrás abrir las cajitas y te habré puesto algo que me recuerde a ti.\n\nSiento que no sea un texto muy desarrollado, pero prefiero guardarme las palabras para más adelante…\n\nTe quiero mucho, Clarita.",l:"",lt:""},
  {k:"cancion",t:"Una cancioncita de cuando nos conocimos que me recuerda a ti",m:"",l:"https://www.youtube.com/watch?v=rpDgBiVopiU",lt:"Escuchar en YouTube"},
  {k:"foto",t:"El día de nuestra graduación",m:"Esta foto fue la primera foto que tenemos como pareja delante de todo el mundo. Además, es el día en el que más orgulloso me sentí, no por mí, sino porque pude ver cómo mi novia consiguió sacarse bachiller limpia a pesar de lo mal que lo pasó. Obviamente, yo ya sabía que eso iba a pasar, pero parece que una que yo me conozco no lo veía tan claro... El caso es que lo hiciste y fui la persona más orgullosa del mundo, estoy deseando verte cumplir todas tus metas a mi lado. Te quiero más que el fuego a las brasas.",l:"",lt:""},
- {t:"Día 4",m:"Aquí irá tu mensaje del día 4.",l:"",lt:""},
+ {k:"playlist",t:"¿Ya era hora, no?",m:"Una playlist para nosotros, para escucharla juntitos.",l:"https://open.spotify.com/playlist/1jW4JIkzJ82rwTReQ0wLjo?si=3132eb67d9814904&pt=6a3af4d4ac9b6a5ae84d026e56505b9c",lt:"Unirme a la playlist"},
  {t:"Día 5",m:"Aquí irá tu mensaje del día 5.",l:"",lt:""},
  {t:"Día 6",m:"Aquí irá tu mensaje del día 6.",l:"",lt:""},
  {t:"Día 7",m:"Aquí irá tu mensaje del día 7.",l:"",lt:""},
@@ -130,11 +134,12 @@ function abrir(n, b){
   const x = DIAS[n - 1];
   card.innerHTML = "";
   const k = x.k || (x.l ? "link" : "carta");
-  const ICON = {video:"🎬", cancion:"🎵", foto:"📷", carta:"💌", link:"🎁"};
+  const ICON = {video:"🎬", cancion:"🎵", foto:"📷", carta:"💌", link:"🎁", playlist:"🎧"};
   card.className = "card " + k;
   const a = document.createElement("div"); a.className = "n"; a.textContent = ICON[k] + " DÍA " + n;
   const h = document.createElement("h2"); h.textContent = x.t;
   card.append(a, h);
+  if(k === "playlist"){ const v = document.createElement("div"); v.className = "vinilo"; v.innerHTML = "<span>♥</span>"; card.appendChild(v); }
   if(FOTOS[n]){ const im = document.createElement("img"); im.src = FOTOS[n]; im.alt = x.t; card.appendChild(im); }
   const p = document.createElement("p"); p.textContent = x.m;
   card.appendChild(p);
