@@ -80,6 +80,12 @@ main{max-width:430px;margin:0 auto;padding:12px 16px 40px}
 .cf2{position:fixed;width:9px;height:14px;pointer-events:none;z-index:40;animation:cf2 1.8s ease-out forwards}
 @keyframes cf2{to{transform:translate(var(--x),var(--y)) rotate(720deg);opacity:0}}
 @media (prefers-reduced-motion: reduce){.cf2{display:none}}
+.flo{position:absolute;bottom:-60px;color:#ff8aa0;font-style:normal;animation:sube linear forwards}
+@keyframes sube{to{transform:translateY(-120vh) rotate(25deg);opacity:.3}}
+@media (prefers-reduced-motion: reduce){.flo{display:none}}
+.hc{font:800 12px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#dc2440;margin:10px 0 6px}
+.heart{width:100%;height:auto;display:block}
+.pista{font-style:italic;color:#9b1230;margin:10px 0 16px}
 </style>
 </head>
 <body>
@@ -109,7 +115,7 @@ const DIAS = [
  {k:"juego",t:"Atrapa mis corazones",m:"Toca 12 corazones antes de que se acabe el tiempo y desbloquearás una sorpresa.",l:"",lt:""},
  {k:"capsula",t:"Nuestra cápsula del tiempo",m:"Escribe las cosas que quieres hacer conmigo en 2027. Las guardaremos y las leeremos juntos el año que viene.",l:"",lt:""},
  {k:"rasca",t:"Rasca y gana",m:"Usa el dedo para rascar la tarjeta dorada.",vale:["Vale por un masaje","Tiempo ilimitado · 2 usos","Canjeable con Jorgito"],l:"",lt:""},
- {t:"Día 10",m:"Aquí irá tu mensaje del día 10.",l:"",lt:""},
+ {k:"meses",t:"¡8 meses!",fiesta:{n:"8",s:"MESES JUNTOS",h:1,d:7000,fs:170},m:"Felices 8 mesecitos juntos. Por fin nos acordamos del mes jeje...",pista:"Esto es una pista 👀",l:"",lt:""},
  {t:"Día 11",m:"Aquí irá tu mensaje del día 11.",l:"",lt:""},
  {t:"Día 12",m:"Aquí irá tu mensaje del día 12.",l:"",lt:""},
  {t:"Día 13",m:"Aquí irá tu mensaje del día 13.",l:"",lt:""},
@@ -168,14 +174,14 @@ function abrir(n, b){
   const x = DIAS[n - 1];
   card.innerHTML = "";
   const k = x.k || (x.l ? "link" : "carta");
-  const ICON = {video:"🎬", cancion:"🎵", foto:"📷", carta:"💌", link:"🎁", playlist:"🎧", cumple:"🎂", juego:"🎮", capsula:"⏳", rasca:"🎁"};
+  const ICON = {video:"🎬", cancion:"🎵", foto:"📷", carta:"💌", link:"🎁", playlist:"🎧", cumple:"🎂", juego:"🎮", meses:"💞", capsula:"⏳", rasca:"🎁"};
   card.className = "card " + k;
   const a = document.createElement("div"); a.className = "n"; a.textContent = ICON[k] + " DÍA " + n;
   const h = document.createElement("h2"); h.textContent = x.t;
   card.append(a, h);
   if(k === "playlist"){ const v = document.createElement("div"); v.className = "vinilo"; v.innerHTML = "<span>♥</span>"; card.appendChild(v); }
   if(x.tk){ const t = document.createElement("div"); t.className = "ticket"; [["tt",x.tk.a],["tb",x.tk.b],["td",x.tk.c],["tn",x.tk.n]].forEach(function(r){ const e = document.createElement("div"); e.className = r[0]; e.textContent = r[1]; t.appendChild(e); }); card.appendChild(t); }
-  if(x.fiesta) fiesta();
+  if(x.fiesta) fiesta(x.fiesta === true ? null : x.fiesta);
   if(FOTOS[n] && k !== "juego"){ const im = document.createElement("img"); im.src = FOTOS[n]; im.alt = x.t; card.appendChild(im); }
   const p = document.createElement("p"); p.textContent = x.m;
   card.appendChild(p);
@@ -189,7 +195,8 @@ function abrir(n, b){
   fondo.classList.add("on");
   guardar(n);
 }
-function fiesta(){
+function fiesta(o){
+  o = o || {n:"18", s:"¡Felices 18, Clarita!"};
   const old = document.getElementById("fiesta"); if(old) old.remove();
   const f = document.createElement("div"); f.id = "fiesta";
   const cols = ["#dc2440","#e8c46a","#ffd6dc","#fff1e6","#ff8aa0"];
@@ -202,10 +209,14 @@ function fiesta(){
     f.appendChild(c);
   }
   const b = document.createElement("div"); b.className = "big";
-  b.innerHTML = "18<small>¡Felices 18, Clarita!</small>";
+  b.textContent = o.n; b.appendChild(el("small","", o.s));
+  if(o.fs) b.style.fontSize = o.fs + "px";
+  const dur = o.d || 5000;
+  f.style.animationDuration = b.style.animationDuration = (dur / 1000) + "s";
+  if(o.h){ for(let i = 0; i < 30; i++){ const m = el("i","flo","♥"); m.style.left = Math.random() * 100 + "%"; m.style.fontSize = (18 + Math.random() * 34) + "px"; m.style.animationDuration = (3 + Math.random() * 2.5) + "s"; m.style.animationDelay = (Math.random() * 2) + "s"; f.appendChild(m); } }
   f.appendChild(b);
   document.body.appendChild(f);
-  setTimeout(function(){ f.remove(); }, 5000);
+  setTimeout(function(){ f.remove(); }, dur);
 }
 function cerrar(){ if(limpiar){ limpiar(); limpiar = null; } fondo.classList.remove("on"); pintar(); }
 var limpiar = null;
@@ -218,6 +229,7 @@ function fiestaMini(){
     document.body.appendChild(q); setTimeout(function(){ q.remove(); }, 2000);
   }
 }
+const LANGS = ["Te quiero","I love you","Je t'aime","Ti amo","Eu te amo","Ich liebe dich","T'estimo","Quérote","Maite zaitut","Te iubesc","Ik hou van je","Jag älskar dig","Jeg elsker deg","Jeg elsker dig","Ég elska þig","Minä rakastan sinua","Ma armastan sind","Es tevi mīlu","Aš tave myliu","Kocham cię","Miluji tě","Ľúbim ťa","Ljubim te","Volim te","Волим те","Обичам те","Те сакам","Я тебя люблю","Я тебе кохаю","Я цябе кахаю","Szeretlek","Σ' αγαπώ","Të dua","Seni seviyorum","Inħobbok","Tá grá agam duit","Rwy'n dy garu di","Tha gaol agam ort","Karout a ran ac'hanout","Ech hunn dech gär","Mi amas vin","אני אוהב אותך","איך האב דיך ליב","أحبك","دوستت دارم","Ez te hez dikim","مجھے تم سے محبت ہے","मुझे तुमसे प्यार है","আমি তোমাকে ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","હું તને પ્રેમ કરું છું","माझे तुझ्यावर प्रेम आहे","म तिमीलाई माया गर्छु","මම ඔබට ආදරෙයි","ผมรักคุณ","ຂ້ອຍຮັກເຈົ້າ","ខ្ញុំស្រលាញ់អ្នក","Anh yêu em","မင်းကိုချစ်တယ်","我爱你","我愛你","愛してる","사랑해","Би чамд хайртай","Seni sevaman","Мен сені жақсы көремін","Мен сени сүйөм","Səni sevirəm","მიყვარხარ","Ես քեզ սիրում եմ","Ман туро дӯст медорам","Aku cinta kamu","Saya cintakan awak","Mahal kita","Nakupenda","Ngiyakuthanda","Ndiyakuthanda","Ek is lief vir jou","Ndinokuda","Mo nífẹ̀ẹ́ rẹ","Ahụrụ m gị n'anya","Ina son ki","እወድሻለሁ","Waan ku jeclahay","Tiako ianao","Mwen renmen ou","Aloha au iā ʻoe","Aroha ahau ki a koe","Ou te alofa ia te oe","ʻOku ou ʻofa ʻiate koe","Kuyayki","Rohayhu","Nimitztlazohtla","Ayóó anííníshní"];
 const EXTRA = {
  juego: function(box, x, n){
   const META = 12, TIEMPO = 25; let pts = 0, seg = TIEMPO, reloj, gen, vivo = false;
@@ -280,6 +292,53 @@ const EXTRA = {
     w.append(f, ul, s);
   }
   vista();
+ },
+ meses: function(box, x){
+  const W = 336, H = 316, DPR = 2, FS = 8;
+  const cap = el("p","hc"), c = el("canvas","heart");
+  c.width = W * DPR; c.height = H * DPR;
+  box.append(cap, c);
+  if(x.pista) box.appendChild(el("p","pista", x.pista));
+  const ctx = c.getContext("2d"); ctx.scale(DPR, DPR);
+  function dentro(px, py){ const a = ((px / W) - 0.5) * 2.3, b = 1.25 - (py / H) * 2.25, q = a * a + b * b - 1; return q * q * q - a * a * b * b * b <= 0; }
+  const orden = LANGS.slice(1);
+  for(let i = orden.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = orden[i]; orden[i] = orden[j]; orden[j] = t; }
+  orden.unshift(LANGS[0]);
+  const cols = ["#dc2440","#9b1230","#6b0f22","#c2185b"], items = [];
+  ctx.font = "700 " + FS + "px Inter,system-ui,sans-serif";
+  const rh = FS * 1.25; let k = 0;
+  for(let y0 = 6; y0 + rh <= H - 4; y0 += rh){
+    const ym = y0 + rh / 2, runs = []; let ini = -1;
+    for(let px = 0; px <= W; px += 2){
+      const ok = px < W && dentro(px, ym) && dentro(px, y0) && dentro(px, y0 + rh);
+      if(ok && ini < 0) ini = px;
+      if(!ok && ini >= 0){ runs.push([ini, px]); ini = -1; }
+    }
+    runs.forEach(function(r){
+      const disp = r[1] - r[0] - 6; if(disp < 40) return;
+      const fila = []; let suma = 0;
+      while(true){
+        const t = orden[k % orden.length], w = ctx.measureText(t).width;
+        if(suma + w + 5 * fila.length > disp) break;
+        fila.push({t: t, w: w}); suma += w; k++;
+      }
+      if(!fila.length) return;
+      const gap = fila.length > 1 ? Math.min((disp - suma) / (fila.length - 1), 18) : 0;
+      let px = r[0] + 3 + (disp - suma - gap * (fila.length - 1)) / 2;
+      fila.forEach(function(f){ items.push({t: f.t, x: px, y: ym, c: cols[items.length % cols.length]}); px += f.w + gap; });
+    });
+  }
+  cap.textContent = "Te quiero en " + Math.min(k, orden.length) + " idiomas";
+  c.setAttribute("aria-label", "Corazón formado por la frase te quiero en " + Math.min(k, orden.length) + " idiomas");
+  const sec = items.map(function(_, i){ return i; });
+  for(let i = sec.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = sec[i]; sec[i] = sec[j]; sec[j] = t; }
+  ctx.textBaseline = "middle";
+  function pintar1(i){ const it = items[i]; ctx.fillStyle = it.c; ctx.fillText(it.t, it.x, it.y); }
+  let n = 0, tm, iv;
+  tm = setTimeout(function(){
+    iv = setInterval(function(){ for(let j = 0; j < 2 && n < sec.length; j++) pintar1(sec[n++]); if(n >= sec.length) clearInterval(iv); }, 25);
+  }, x.fiesta ? 5500 : 300);
+  limpiar = function(){ clearTimeout(tm); clearInterval(iv); };
  },
  rasca: function(box, x){
   const carta = el("div","rcarta"), v = el("div","rvale"), c = el("canvas"), ctx = c.getContext("2d");
